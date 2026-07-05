@@ -15,7 +15,10 @@ private:
 
 public:
   new_ptr() : raw_address(new T) {}
-  ~new_ptr() { delete raw_address; }
+  ~new_ptr() {
+    delete raw_address;
+    raw_address = nullptr;
+  }
 
   new_ptr(const new_ptr &) = delete;
   new_ptr &operator=(const new_ptr &) = delete;
